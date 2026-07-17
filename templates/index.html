@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Titanic Survival Prediction</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#f2f2f2;
+            text-align:center;
+        }
+        .container{
+            width:400px;
+            margin:40px auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+        input,select{
+            width:90%;
+            padding:10px;
+            margin:8px;
+        }
+        button{
+            padding:10px 20px;
+            background:green;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+        h2{
+            color:blue;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Titanic Survival Prediction</h2>
+
+<form action="/predict" method="post">
+
+<input type="number" name="Pclass" placeholder="Passenger Class (1/2/3)" required>
+
+<select name="Sex">
+    <option value="1">Male</option>
+    <option value="0">Female</option>
+</select>
+
+<input type="number" step="0.1" name="Age" placeholder="Age" required>
+
+<input type="number" name="SibSp" placeholder="Siblings/Spouse" required>
+
+<input type="number" name="Parch" placeholder="Parents/Children" required>
+
+<input type="number" step="0.01" name="Fare" placeholder="Fare" required>
+
+<select name="Embarked">
+    <option value="2">Southampton (S)</option>
+    <option value="0">Cherbourg (C)</option>
+    <option value="1">Queenstown (Q)</option>
+</select>
+
+<br><br>
+
+<button type="submit">Predict</button>
+
+</form>
+
+<h3>{{ prediction_text }}</h3>
+
+</div>
+
+</body>
+</html>
